@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duplicate Text Remover & Online Line Tools | Fast, Free & Secure</title>
+  <meta name="description" content="Free online Duplicate Text & Line Tools. Remove duplicate lines, remove duplicate words, find duplicates, remove empty lines, sort, and extract unique lines instantly.">
+  <meta name="keywords" content="remove duplicate lines, remove duplicate words, find duplicate lines, remove empty lines, sort lines, reverse lines, unique line extractor, text cleaner">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yourwebsite.com/">
+
+  <!-- Google Fonts & Modern CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #10b981;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 45%),
+        linear-gradient(160deg, #eef4ff 0%, #dbe7fb 35%, #eef2fb 70%, #e2e8f0 100%);
+      border-bottom: 1px solid #cbd5e1;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.9) inset,
+        0 -6px 10px rgba(15, 23, 42, 0.05) inset,
+        0 6px 14px rgba(15, 23, 42, 0.10),
+        0 14px 28px rgba(15, 23, 42, 0.08);
+    }
+    header::after {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(180deg, rgba(15,23,42,0.12), rgba(15,23,42,0));
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-top: 0.5rem;
+    }
+    .hero-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf9 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 2.75rem 2rem 2.25rem;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.08;
+    }
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.1;
+    }
+    .hero-box > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text-box {
+      position: relative;
+      display: inline-block;
+      max-width: 800px;
+      margin: 0 auto 1.1rem;
+      padding: 1.75rem 2rem;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.09);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .hero-text-box:hover {
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.22);
+      transform: translateY(-2px);
+    }
+    .hero-heading-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 780px;
+      padding: 0 10px;
+    }
+    .ghost-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-decoration: line-through;
+      text-decoration-color: #fca5a5;
+      text-decoration-thickness: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0;
+      animation: ghostFade 3.6s ease-in-out infinite;
+    }
+    .ghost-line.g1 {
+      top: -10px;
+      left: -14px;
+      opacity: 0.35;
+      animation-delay: 0s;
+    }
+    .ghost-line.g2 {
+      top: -5px;
+      left: -7px;
+      opacity: 0.55;
+      animation-delay: 0.5s;
+    }
+    @keyframes ghostFade {
+      0%   { transform: translateX(0px); opacity: 0; }
+      12%  { opacity: 0.45; }
+      45%  { opacity: 0.45; transform: translateX(6px); }
+      62%  { opacity: 0; transform: translateX(26px); }
+      100% { opacity: 0; }
+    }
+    .hero h1 {
+      position: relative;
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+      z-index: 2;
+    }
+    .hero h1 .accent-word {
+      color: var(--primary);
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+    }
+    .hero-badge.removed {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+    .hero-badge.kept {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Tool Card */
+    .tool-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Tool Operations Bar */
+    .tool-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn-tool {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .btn-tool:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-tool.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    .btn-tool:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .editor-box.flash textarea {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Options Bar */
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 0.75rem 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .options-bar label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    /* Textareas Grid */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 768px) {
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1, .ghost-line { font-size: 1.6rem; }
+      .hero-box { padding: 2rem 1.25rem 1.75rem; border-radius: 16px; }
+    }
+    .editor-box {
+      display: flex;
+      flex-direction: column;
+    }
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    textarea {
+      width: 100%;
+      height: 320px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Output box distinct styling */
+    .output-box {
+      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 55px);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+    .output-box .editor-header {
+      color: #065f46;
+    }
+    .output-box textarea {
+      border-color: #bbf7d0;
+      background: #ffffff;
+    }
+    .output-box textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .output-box.flash {
+      animation: outputPulse 0.6s ease;
+    }
+    @keyframes outputPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .output-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .output-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .mini-copy-btn {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .mini-copy-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Stats & Footer Controls */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+    }
+    .stat-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.25rem 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .output-box .stat-pill {
+      background: #ecfdf5;
+      border-color: #bbf7d0;
+    }
+    .output-box .stat-pill strong {
+      color: #065f46;
+    }
+    .stat-pill.diff-pill {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .stat-pill.diff-pill strong {
+      color: var(--primary);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+    .btn-success {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    /* SEO Content Section */
+    .content-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .content-section h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem;
+      color: #0f172a;
+    }
+    .content-section h2:first-child {
+      margin-top: 0;
+    }
+    .content-section h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+      color: #1e293b;
+    }
+    .content-section p, .content-section ul {
+      margin-bottom: 1.25rem;
+      color: #475569;
+      font-size: 1rem;
+    }
+    .content-section ul {
+      padding-left: 1.5rem;
+    }
+    .content-section li {
+      margin-bottom: 0.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .feature-item {
+      padding: 1.5rem 1.25rem 1.25rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+    }
+    .feature-item:hover {
+      transform: translateY(-3px);
+    }
+    .feature-item h4 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* 3D category icon badges */
+    .cat-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .feature-item:hover .cat-icon {
+      transform: translateY(-4px) rotate(-4deg);
+    }
+    .cat-icon.i1 {
+      background: linear-gradient(145deg, #60a5fa, #2563eb);
+      box-shadow:
+        0 6px 0 #1d4ed8,
+        0 10px 16px rgba(37, 99, 235, 0.35);
+    }
+    .cat-icon.i2 {
+      background: linear-gradient(145deg, #34d399, #059669);
+      box-shadow:
+        0 6px 0 #047857,
+        0 10px 16px rgba(5, 150, 105, 0.35);
+    }
+    .cat-icon.i3 {
+      background: linear-gradient(145deg, #fb923c, #ea580c);
+      box-shadow:
+        0 6px 0 #c2410c,
+        0 10px 16px rgba(234, 88, 12, 0.35);
+    }
+    .cat-icon.i4 {
+      background: linear-gradient(145deg, #a78bfa, #7c3aed);
+      box-shadow:
+        0 6px 0 #6d28d9,
+        0 10px 16px rgba(124, 58, 237, 0.35);
+    }
+    .cat-icon.i5 {
+      background: linear-gradient(145deg, #f472b6, #db2777);
+      box-shadow:
+        0 6px 0 #be185d,
+        0 10px 16px rgba(219, 39, 119, 0.35);
+    }
+    .cat-icon.i6 {
+      background: linear-gradient(145deg, #22d3ee, #0891b2);
+      box-shadow:
+        0 6px 0 #0e7490,
+        0 10px 16px rgba(8, 145, 178, 0.35);
+    }
+    .cat-icon span {
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+    }
+
+    /* Step Guide Boxes */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin: 1.5rem 0;
+    }
+    .step-box {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.25rem 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .step-box:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .step-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    .step-box:nth-child(1) .step-icon { background: #eff6ff; }
+    .step-box:nth-child(2) .step-icon { background: #f0fdf9; }
+    .step-box:nth-child(3) .step-icon { background: #fef3f2; }
+    .step-box:nth-child(4) .step-icon { background: #fefce8; }
+    .step-box:nth-child(5) .step-icon { background: #f5f3ff; }
+    .step-num {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      font-family: monospace;
+    }
+    .step-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+    .step-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* FAQ Section */
+    .faq-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .faq-box {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      border: 1px solid;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .faq-box.c1 { background: #eff6ff; border-color: #bfdbfe; }
+    .faq-box.c2 { background: #f0fdf9; border-color: #bbf7d0; }
+    .faq-box.c3 { background: #fef3f2; border-color: #fecdca; }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .faq-box.c1 .faq-icon { background: var(--primary); }
+    .faq-box.c2 .faq-icon { background: var(--accent); }
+    .faq-box.c3 .faq-icon { background: #ef4444; }
+    .faq-box h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    .faq-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Toast Notification */
+    #toast {
+      visibility: hidden;
+      min-width: 250px;
+      background-color: #0f172a;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 12px 20px;
+      position: fixed;
+      z-index: 100;
+      bottom: 30px;
+      right: 30px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+    }
+    #toast.show {
+      visibility: visible;
+      animation: fadein 0.3s, fadeout 0.3s 2.5s;
+    }
+    @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+    @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 3rem 1.5rem 2rem;
+      font-size: 0.9rem;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 0.6rem;
+    }
+    .footer-col a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: #ffffff;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid #334155;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="18" height="18" rx="4" fill="#dbeafe"/>
+          <line x1="6" y1="10" x2="15" y2="10" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6" y1="14" x2="13" y2="14" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="9" y="8" width="19" height="19" rx="5" fill="#2563eb"/>
+          <line x1="14" y1="15" x2="24" y2="15" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="14" y1="19.5" x2="21" y2="19.5" stroke="#bfdbfe" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="6" fill="#10b981" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M21.6 24l1.7 1.7 3.2-3.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        TextCleaner
+      </a>
+      <ul class="nav-links">
+        <li><a href="#tool">Tools</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#guide">How to Use</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-box">
+        <div class="hero-text-box">
+          <div class="hero-heading-wrap">
+            <span class="ghost-line g1" aria-hidden="true">Online Duplicate Text & Line Cleaner Tool</span>
+            <span class="ghost-line g2" aria-hidden="true">Online Duplicate Text & Line Cleaner Tool</span>
+            <h1>Turn messy lists into <span class="accent-word">one clean copy</span></h1>
+          </div>
+          <p>Clean, sort, deduplicate, and organize your text, email lists, keywords, and code lists instantly with client-side security.</p>
+        </div>
+        <div class="hero-badges">
+          <span class="hero-badge removed">🗑️ Duplicates struck out</span>
+          <span class="hero-badge kept">✓ Unique lines kept</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Tool Container -->
+    <div class="tool-card" id="tool">
+      <!-- Tool Action Buttons -->
+      <div class="tool-actions" id="toolActions">
+        <button class="btn-tool" data-action="remove-dup-lines" onclick="processText('remove-dup-lines', this)">
+          <span>🗑️</span> Remove Duplicate Lines
+        </button>
+        <button class="btn-tool" data-action="remove-dup-words" onclick="processText('remove-dup-words', this)">
+          <span>🔤</span> Remove Duplicate Words
+        </button>
+        <button class="btn-tool" data-action="find-dup-lines" onclick="processText('find-dup-lines', this)">
+          <span>🔍</span> Find Duplicate Lines
+        </button>
+        <button class="btn-tool" data-action="unique-lines" onclick="processText('unique-lines', this)">
+          <span>✨</span> Unique Line Extractor
+        </button>
+        <button class="btn-tool" data-action="remove-empty" onclick="processText('remove-empty', this)">
+          <span>🧹</span> Remove Empty Lines
+        </button>
+        <button class="btn-tool" data-action="sort-az" onclick="processText('sort-az', this)">
+          <span>🔤</span> Sort Lines (A-Z)
+        </button>
+        <button class="btn-tool" data-action="sort-za" onclick="processText('sort-za', this)">
+          <span>🔤</span> Sort Lines (Z-A)
+        </button>
+        <button class="btn-tool" data-action="reverse-lines" onclick="processText('reverse-lines', this)">
+          <span>🔄</span> Reverse Lines
+        </button>
+      </div>
+
+      <!-- Settings & Options -->
+      <div class="options-bar">
+        <label>
+          <input type="checkbox" id="optCaseSensitive"> Case Sensitive
+        </label>
+        <label>
+          <input type="checkbox" id="optTrimSpaces" checked> Trim Leading / Trailing Spaces
+        </label>
+      </div>
+
+      <!-- Editor Grid -->
+      <div class="editor-grid">
+        <!-- Input Box -->
+        <div class="editor-box">
+          <div class="editor-header">
+            <span>Input Text</span>
+            <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.75rem;" onclick="loadSampleText()">Load Sample</button>
+          </div>
+          <textarea id="inputText" placeholder="Paste your text, lists, emails, or keywords here..." oninput="updateStats()"></textarea>
+          <div class="stats-bar">
+            <span class="stat-pill">Lines: <strong id="inLines">0</strong></span>
+            <span class="stat-pill">Words: <strong id="inWords">0</strong></span>
+            <span class="stat-pill">Chars: <strong id="inChars">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Output Box -->
+        <div class="editor-box output-box">
+          <div class="editor-header">
+            <span class="output-label"><span class="output-dot"></span> Processed Result</span>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span id="operationStatus" style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Ready</span>
+              <button class="mini-copy-btn" onclick="copyToClipboard()" title="Copy result">📋 Copy</button>
+            </div>
+          </div>
+          <textarea id="outputText" placeholder="Cleaned and processed text will appear here..." readonly></textarea>
+          <div class="stats-bar">
+            <span class="stat-pill">Lines: <strong id="outLines">0</strong></span>
+            <span class="stat-pill">Words: <strong id="outWords">0</strong></span>
+            <span class="stat-pill">Chars: <strong id="outChars">0</strong></span>
+            <span class="stat-pill diff-pill">Removed/Found: <strong id="outDiff">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="action-bar">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="copyToClipboard()">📋 Copy Output</button>
+          <button class="btn btn-success" onclick="downloadOutput()">💾 Download (.txt)</button>
+          <button class="btn btn-secondary" onclick="swapText()">⇄ Use as Input</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="clearAll()">✕ Clear All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO & AdSense Content Section -->
+    <article class="content-section" id="features">
+      <h2>Comprehensive Text & List Deduplication Suite</h2>
+      <p>Managing large sets of data, email marketing lists, SEO keyword databases, log files, or code inventories often leads to redundancy. Uncleaned data can cause inefficiencies, spam triggers in email campaigns, and distorted analytical reports. Our online <strong>Duplicate Text Tools</strong> provide a fast, secure, and accurate way to clean, format, and organize raw text right in your browser.</p>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="cat-icon i1"><span>🗑️</span></div>
+          <h4>1. Remove Duplicate Lines</h4>
+          <p>Scan your input list and eliminate every recurring duplicate occurrence while preserving the original sequence of your unique items.</p>
+        </div>
+        <div class="feature-item">
+          <div class="cat-icon i2"><span>🔤</span></div>
+          <h4>2. Remove Duplicate Words</h4>
+          <p>Clean repetitive vocabulary inside sentences or paragraphs. Perfect for content writers, editors, and SEO tag optimizers.</p>
+        </div>
+        <div class="feature-item">
+          <div class="cat-icon i3"><span>🔍</span></div>
+          <h4>3. Find Duplicate Lines</h4>
+          <p>Detect and isolate repeating lines along with their frequency counts, helping you identify overlapping records or data anomalies.</p>
+        </div>
+        <div class="feature-item">
+          <div class="cat-icon i4"><span>✨</span></div>
+          <h4>4. Unique Line Extractor</h4>
+          <p>Extract only lines that appear exactly once in your entire dataset, filtering out all repeated items completely.</p>
+        </div>
+        <div class="feature-item">
+          <div class="cat-icon i5"><span>🧹</span></div>
+          <h4>5. Remove Empty Lines</h4>
+          <p>Strip out blank lines, unnecessary paragraph breaks, and whitespace-only lines to create compact, uniform lists.</p>
+        </div>
+        <div class="feature-item">
+          <div class="cat-icon i6"><span>🔄</span></div>
+          <h4>6. Sort & Reverse Lines</h4>
+          <p>Arrange your lists in Alphabetical (A-Z), Reverse Alphabetical (Z-A), or simply reverse line order from bottom to top.</p>
+        </div>
+      </div>
+
+      <h2 id="guide">How to Use the Tool Efficiently</h2>
+      <p>Using our tool suite is straightforward and requires zero technical setup:</p>
+      <div class="step-grid">
+        <div class="step-box">
+          <span class="step-num">01</span>
+          <div class="step-icon">📋</div>
+          <h4>Paste your text</h4>
+          <p>Add your raw text or list into the <strong>Input Text</strong> box on the left.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">02</span>
+          <div class="step-icon">⚙️</div>
+          <h4>Set your options</h4>
+          <p>Toggle <em>Case Sensitive</em> or <em>Trim Spaces</em> depending on your data type.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">03</span>
+          <div class="step-icon">🖱️</div>
+          <h4>Pick an operation</h4>
+          <p>Click a button like <strong>Remove Duplicate Lines</strong> or <strong>Sort Lines</strong>.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">04</span>
+          <div class="step-icon">📊</div>
+          <h4>Review the stats</h4>
+          <p>Check the live counter to see exactly what was removed or found.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">05</span>
+          <div class="step-icon">💾</div>
+          <h4>Save your result</h4>
+          <p>Click <strong>Copy</strong> or <strong>Download</strong> to keep your cleaned dataset.</p>
+        </div>
+      </div>
+
+      <h2>Why Client-Side Data Privacy Matters</h2>
+      <p>Unlike other online utilities that upload your sensitive data, emails, or credentials to a remote server, our utility processes 100% of your input locally within your web browser using modern JavaScript engines. None of your data ever leaves your device or touches any external database, guaranteeing total privacy and high-speed execution even with large text files.</p>
+
+      <!-- FAQ Section -->
+      <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-grid">
+        <div class="faq-box c1">
+          <div class="faq-icon">🔍</div>
+          <div>
+            <h4>How does the "Unique Line Extractor" differ from "Remove Duplicate Lines"?</h4>
+            <p><strong>Remove Duplicate Lines</strong> keeps the first instance of every item and deletes only subsequent duplicates. <strong>Unique Line Extractor</strong> strictly filters out any item that appeared more than once, returning only items that appeared exclusively once.</p>
+          </div>
+        </div>
+        <div class="faq-box c2">
+          <div class="faq-icon">📏</div>
+          <div>
+            <h4>Is there any limit on the file or line size?</h4>
+            <p>Because the processing happens in your browser's memory, you can easily clean tens of thousands of lines in seconds depending on your computer's RAM and CPU capabilities.</p>
+          </div>
+        </div>
+        <div class="faq-box c3">
+          <div class="faq-icon">🔤</div>
+          <div>
+            <h4>Can this tool handle case-insensitive text?</h4>
+            <p>Yes. By unchecking the "Case Sensitive" box, words like "Apple", "apple", and "APPLE" will be treated as identical duplicates.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">Message</div>
+
+  <!-- Footer with Legal Pages -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>About TextCleaner</h4>
+        <p>TextCleaner is a dedicated online utility platform offering high-performance, private, browser-based text formatting and data manipulation tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool Categories</h4>
+        <ul>
+          <li><a href="#tool">Remove Duplicate Lines</a></li>
+          <li><a href="#tool">Remove Duplicate Words</a></li>
+          <li><a href="#tool">Find Duplicate Lines</a></li>
+          <li><a href="#tool">Sort & Reverse Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal & Policy</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="dmca.html">DMCA</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TextCleaner. All rights reserved. Designed for performance and data security.</p>
+    </div>
+  </footer>
+
+  <!-- Tool Core JavaScript -->
+  <script>
+    function getOptions() {
+      return {
+        caseSensitive: document.getElementById('optCaseSensitive').checked,
+        trimSpaces: document.getElementById('optTrimSpaces').checked
+      };
+    }
+
+    function showToast(message, isError) {
+      const toast = document.getElementById("toast");
+      toast.innerText = message;
+      toast.style.backgroundColor = isError ? '#dc2626' : '#0f172a';
+      toast.className = "show";
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2800);
+    }
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+
+    function updateStats() {
+      const inText = document.getElementById('inputText').value;
+      const outText = document.getElementById('outputText').value;
+
+      const inLines = inText ? inText.split('\n').length : 0;
+      const outLines = outText ? outText.split('\n').length : 0;
+
+      document.getElementById('inLines').innerText = inLines;
+      document.getElementById('inWords').innerText = countWords(inText);
+      document.getElementById('inChars').innerText = inText.length;
+
+      document.getElementById('outLines').innerText = outLines;
+      document.getElementById('outWords').innerText = countWords(outText);
+      document.getElementById('outChars').innerText = outText.length;
+    }
+
+    function setActiveButton(btn) {
+      document.querySelectorAll('.btn-tool').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function setProcessing(isProcessing) {
+      document.querySelectorAll('.btn-tool').forEach(b => b.disabled = isProcessing);
+      const statusEl = document.getElementById('operationStatus');
+      if (isProcessing) statusEl.innerText = 'Processing…';
+    }
+
+    function processText(action, btnEl) {
+      const inputEl = document.getElementById('inputText');
+      const input = inputEl.value;
+
+      if (!input.trim()) {
+        showToast("Please enter or paste some text first.", true);
+        inputEl.focus();
+        return;
+      }
+
+      setActiveButton(btnEl);
+      setProcessing(true);
+
+      // Give the UI a moment to show the "Processing…" state before running,
+      // so very large inputs still feel responsive rather than frozen.
+      setTimeout(() => {
+        try {
+          const opts = getOptions();
+          let lines = input.split('\n');
+          let result = [];
+          let statusText = "";
+          let diffCount = 0;
+
+          if (opts.trimSpaces) {
+            lines = lines.map(line => line.trim());
+          }
+
+          switch (action) {
+            case 'remove-dup-lines': {
+              const seen = new Set();
+              lines.forEach(line => {
+                const key = opts.caseSensitive ? line : line.toLowerCase();
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  result.push(line);
+                } else {
+                  diffCount++;
+                }
+              });
+              statusText = `Removed ${diffCount} duplicate line${diffCount === 1 ? '' : 's'}`;
+              break;
+            }
+
+            case 'remove-dup-words': {
+              let totalWordsRemoved = 0;
+              result = lines.map(line => {
+                const words = line.split(/\s+/).filter(w => w.length > 0);
+                const wordSet = new Set();
+                const cleanWords = [];
+                words.forEach(w => {
+                  const key = opts.caseSensitive ? w : w.toLowerCase();
+                  if (!wordSet.has(key)) {
+                    wordSet.add(key);
+                    cleanWords.push(w);
+                  } else {
+                    totalWordsRemoved++;
+                  }
+                });
+                return cleanWords.join(' ');
+              });
+              diffCount = totalWordsRemoved;
+              statusText = `Removed ${diffCount} duplicate word${diffCount === 1 ? '' : 's'}`;
+              break;
+            }
+
+            case 'find-dup-lines': {
+              const counts = {};
+              const firstSeen = {};
+              lines.forEach(line => {
+                if (!line) return;
+                const key = opts.caseSensitive ? line : line.toLowerCase();
+                counts[key] = (counts[key] || 0) + 1;
+                if (!(key in firstSeen)) firstSeen[key] = line;
+              });
+              const dupLines = [];
+              for (const key in counts) {
+                if (counts[key] > 1) {
+                  dupLines.push(`[Count: ${counts[key]}] ${firstSeen[key]}`);
+                  diffCount += (counts[key] - 1);
+                }
+              }
+              result = dupLines.length > 0 ? dupLines : ["No duplicate lines found."];
+              statusText = dupLines.length > 0
+                ? `Found ${dupLines.length} repeating line${dupLines.length === 1 ? '' : 's'}`
+                : 'No duplicates found';
+              break;
+            }
+
+            case 'unique-lines': {
+              const freq = {};
+              lines.forEach(line => {
+                const key = opts.caseSensitive ? line : line.toLowerCase();
+                freq[key] = (freq[key] || 0) + 1;
+              });
+              lines.forEach(line => {
+                const key = opts.caseSensitive ? line : line.toLowerCase();
+                if (freq[key] === 1) {
+                  result.push(line);
+                }
+              });
+              diffCount = lines.length - result.length;
+              statusText = `Extracted ${result.length} unique line${result.length === 1 ? '' : 's'}`;
+              break;
+            }
+
+            case 'remove-empty': {
+              result = lines.filter(line => line.trim().length > 0);
+              diffCount = lines.length - result.length;
+              statusText = `Removed ${diffCount} empty line${diffCount === 1 ? '' : 's'}`;
+              break;
+            }
+
+            case 'sort-az': {
+              result = [...lines].sort((a, b) => {
+                return opts.caseSensitive ? a.localeCompare(b) : a.toLowerCase().localeCompare(b.toLowerCase());
+              });
+              statusText = "Sorted alphabetically (A–Z)";
+              break;
+            }
+
+            case 'sort-za': {
+              result = [...lines].sort((a, b) => {
+                return opts.caseSensitive ? b.localeCompare(a) : b.toLowerCase().localeCompare(a.toLowerCase());
+              });
+              statusText = "Sorted reverse alphabetically (Z–A)";
+              break;
+            }
+
+            case 'reverse-lines': {
+              result = [...lines].reverse();
+              statusText = "Reversed line order";
+              break;
+            }
+
+            default:
+              statusText = "Unknown action";
+          }
+
+          const outputEl = document.getElementById('outputText');
+          outputEl.value = result.join('\n');
+          document.getElementById('operationStatus').innerText = statusText;
+          document.getElementById('outDiff').innerText = diffCount;
+          updateStats();
+          showToast(statusText);
+
+          const outputBox = outputEl.closest('.editor-box');
+          outputBox.classList.add('flash');
+          setTimeout(() => outputBox.classList.remove('flash'), 600);
+
+        } catch (err) {
+          console.error(err);
+          showToast("Something went wrong while processing. Please try again.", true);
+          document.getElementById('operationStatus').innerText = 'Error';
+        } finally {
+          setProcessing(false);
+        }
+      }, 30);
+    }
+
+    function copyToClipboard() {
+      const output = document.getElementById('outputText');
+      if (!output.value) {
+        showToast("Nothing to copy yet — run a tool first.", true);
+        return;
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(output.value)
+          .then(() => showToast("Copied to clipboard!"))
+          .catch(() => fallbackCopy(output));
+      } else {
+        fallbackCopy(output);
+      }
+    }
+
+    function fallbackCopy(textareaEl) {
+      try {
+        textareaEl.removeAttribute('readonly');
+        textareaEl.focus();
+        textareaEl.select();
+        const success = document.execCommand('copy');
+        textareaEl.setAttribute('readonly', true);
+        if (success) {
+          showToast("Copied to clipboard!");
+        } else {
+          showToast("Copy failed — please select and copy manually.", true);
+        }
+      } catch (err) {
+        showToast("Copy isn't supported here — please select and copy manually.", true);
+      }
+    }
+
+    function downloadOutput() {
+      const text = document.getElementById('outputText').value;
+      if (!text) {
+        showToast("Nothing to download yet — run a tool first.", true);
+        return;
+      }
+      try {
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const anchor = document.createElement("a");
+        anchor.download = "cleaned-text.txt";
+        anchor.href = window.URL.createObjectURL(blob);
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        window.URL.revokeObjectURL(anchor.href);
+        showToast("Download started!");
+      } catch (err) {
+        showToast("Download failed. Please try again.", true);
+      }
+    }
+
+    function swapText() {
+      const out = document.getElementById('outputText').value;
+      if (!out) {
+        showToast("Output is empty — run a tool first.", true);
+        return;
+      }
+      document.getElementById('inputText').value = out;
+      document.getElementById('outputText').value = "";
+      document.getElementById('operationStatus').innerText = "Ready";
+      document.getElementById('outDiff').innerText = "0";
+      setActiveButton(null);
+      updateStats();
+      showToast("Output moved to input!");
+    }
+
+    function clearAll() {
+      document.getElementById('inputText').value = "";
+      document.getElementById('outputText').value = "";
+      document.getElementById('operationStatus').innerText = "Ready";
+      document.getElementById('outDiff').innerText = "0";
+      setActiveButton(null);
+      updateStats();
+      showToast("Cleared all text.");
+    }
+
+    function loadSampleText() {
+      const sample = `apple\nbanana\norange\napple\ngrapes\nbanana\n\nwatermelon\npineapple\napple`;
+      document.getElementById('inputText').value = sample;
+      updateStats();
+      showToast("Sample text loaded — now try a tool above.");
+    }
+
+    // Keyboard shortcut: Ctrl/Cmd + Enter re-runs the last used tool
+    document.getElementById('inputText').addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const activeBtn = document.querySelector('.btn-tool.active') || document.querySelector('.btn-tool');
+        if (activeBtn) activeBtn.click();
+      }
+    });
+
+    updateStats();
+  </script>
+</body>
+</html>
